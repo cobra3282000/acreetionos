@@ -10,3 +10,8 @@ mkinitcpio -p linux
 # ran, so gschema overrides shipped in this repo (e.g. the branded wallpaper
 # default) are never compiled unless we do it here.
 glib-compile-schemas /usr/share/glib-2.0/schemas
+
+# Same reasoning as above: the dconf system-default drop-in shipped in this
+# repo (airootfs/etc/dconf/db/local.d) needs `dconf update` to compile it
+# into /etc/dconf/db/local, or it silently has zero effect at boot.
+dconf update
