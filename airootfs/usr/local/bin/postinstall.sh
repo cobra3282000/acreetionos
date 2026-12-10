@@ -46,6 +46,14 @@ mkdir -p /home/$name/.config/autostart
 
 cp -r /cinnamon-configs/dd.desktop /home/$name/.config/autostart
 
+# customize_airootfs.sh already compiles the dconf system defaults
+# (airootfs/etc/dconf/db/local.d) during the ISO build, and that compiled
+# db should carry over through calamares' unpackfs — but we don't control
+# that module from this repo, so recompile here too as a safety net. The
+# source drop-in file is a plain shipped file either way, so this is cheap
+# and idempotent.
+dconf update
+
 chown -R $name:$name /home/$name/.config
 chown -R $name:$name /middle.png
 #mv /middle.png /home/$USER
