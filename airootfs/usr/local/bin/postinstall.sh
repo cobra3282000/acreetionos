@@ -34,9 +34,13 @@ has_inet() {
 
 mkdir -p /home/$name/.config
 mkdir -p /home/$name/.config/nemo
-#mkdir -p /home/$name/.local/share/cinnamon/extensions
+mkdir -p /home/$name/.local/share/cinnamon/extensions
 
-#cp -r /cinnamon-configs/cinnamon-stuff/extensions/* /home/$name/.local/share/cinnamon/extensions
+# Without this, the enabled-extensions list loaded live on the ISO (see
+# /cinnamon.dconf and usr/bin/dd.sh) names extensions whose code was never
+# copied into the new user's home, so Cinnamon silently skips loading them
+# at session start on the installed system.
+cp -r /cinnamon-configs/cinnamon-stuff/extensions/* /home/$name/.local/share/cinnamon/extensions/
 
 #cp -r /cinnamon-configs/cinnamon-stuff/nemo/* /home/$name/.config/nemo
 
@@ -47,6 +51,7 @@ mkdir -p /home/$name/.config/autostart
 cp -r /cinnamon-configs/dd.desktop /home/$name/.config/autostart
 
 chown -R $name:$name /home/$name/.config
+chown -R $name:$name /home/$name/.local
 chown -R $name:$name /middle.png
 #mv /middle.png /home/$USER
 
